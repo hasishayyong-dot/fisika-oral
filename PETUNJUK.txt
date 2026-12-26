@@ -1,0 +1,78 @@
+PETUNJUK PEMASANGAN - Physics Oral Assessment (PWA)
+===================================================
+
+BACA DULU SEBELUM MENGUNGGAH
+- Siapa pun yang tahu alamat situs bisa membuka isi berkasnya, TERMASUK kunci jawaban
+  di bank soal dan password admin yang tertulis di dalam index.html.
+  PIN dan password di dalam aplikasi bukan pengaman yang kuat.
+  Jangan sebarkan alamatnya kepada siswa bila kunci jawaban harus rahasia.
+- Di GitHub gratis, repositori harus Public, jadi berkasnya terlihat umum.
+- Data siswa dan nilai TIDAK ikut terunggah. Data hanya tersimpan di HP/komputer pemakai.
+
+A. MENARUH DI INTERNET (pilih SALAH SATU)
+Ekstrak dulu ZIP ini. Hasilnya satu folder berisi index.html, sw.js, pwa.js,
+manifest.json, folder libs dan folder icons. Susunannya jangan diubah.
+
+  Cara 1: Netlify Drop (paling mudah)
+  1. Di komputer, buat akun gratis di https://app.netlify.com lalu masuk.
+  2. Buka https://app.netlify.com/drop
+  3. Seret seluruh folder hasil ekstrak ke kotak di halaman itu.
+  4. Catat alamat yang berakhiran .netlify.app
+  Penting: tanpa akun, situs dikunci password sementara dan dihapus bila tidak diklaim
+  (sekitar 1 jam).
+
+  Cara 2: GitHub Pages
+  1. Buat akun di https://github.com
+  2. Klik "+" > New repository. Beri nama, misalnya fisika-oral. Pilih Public. Create.
+  3. Klik "uploading an existing file" (atau Add file > Upload files).
+  4. Seret SEMUA ISI folder (termasuk folder libs dan icons). Klik Commit changes.
+  5. Buka Settings > Pages. Source: Deploy from a branch. Branch: main, folder /(root). Save.
+  6. Tunggu sampai 10 menit. Alamatnya: https://NAMAANDA.github.io/fisika-oral/
+
+B. MEMASANG DI HP ANDROID
+  1. Buka alamat tadi di Chrome (bukan dari dalam WhatsApp) dengan internet menyala.
+  2. Ketuk Mulai > Pilih Kelas. Tunggu sampai di bawah tertulis "Siap dipakai offline".
+  3. Ketuk menu titik tiga > "Tambahkan ke layar utama" atau "Instal aplikasi" > Instal.
+  4. Buka aplikasi dari ikon barunya.
+  5. Uji: nyalakan Mode Pesawat, tutup aplikasi, buka lagi, lalu masuk ke tiap kelas.
+  Login Admin: tekan lama ikon aplikasi > "Login Admin".
+
+C. MEMINDAHKAN DATA DARI APLIKASI HTML LAMA
+  Data dari berkas HTML lama TIDAK pindah otomatis.
+  1. Di aplikasi lama, pada TIAP kelas, pakai tombol "Backup JSON". Beri nama yang jelas
+     (X, XI, XII) karena nama berkas bawaannya mirip.
+  2. Di aplikasi baru, buka kelas yang sama > "Pulihkan dari backup" > pilih berkasnya.
+     Jangan sampai tertukar antar kelas: berkas XI dan XII bentuknya sama.
+
+D. CADANGAN DATA (lakukan setiap selesai ujian)
+  - Halaman Pilih Kelas > "Unduh cadangan": satu berkas .json berisi semua kelas.
+    Diminta PIN pembuat (sama dengan PIN di dalam kelas).
+  - Berkas masuk ke folder Download. SALIN juga ke Google Drive atau komputer.
+  - "Pulihkan dari berkas" mengganti data kelas yang ada di dalam cadangan.
+  - Berkas cadangan berisi nama siswa, nilai, dan kunci jawaban. Simpan baik-baik.
+
+E. MEMPERBARUI APLIKASI
+  1. Unduh cadangan dulu.
+  2. Ganti berkas yang berubah di folder Anda.
+  3. Buka sw.js dengan Notepad, naikkan CACHE_VERSION, misalnya 'v1' menjadi 'v2'.
+     WAJIB. Kalau lupa, HP tetap memakai versi lama.
+  4. Unggah ke situs YANG SAMA:
+     - Netlify: buka situs Anda > tab Deploys > seret seluruh folder.
+     - GitHub: Add file > Upload files > seret berkas > Commit changes.
+  5. Di HP, buka aplikasi dengan internet, tunggu sekitar 1 menit, tutup penuh, buka lagi.
+     Di halaman Pilih Kelas harus tertulis (v2).
+  JANGAN membuat situs atau alamat baru: data lama tidak akan terlihat di alamat baru.
+
+  Bila index.html diganti dengan hasil aplikasi versi baru buatan Anda, index.html itu
+  harus diberi lagi tag PWA di <head> (manifest, theme-color, ikon) dan baris
+  <script src="pwa.js"></script> sebelum </body>. Kode di dalam aplikasi kelas juga
+  memiliki pemeriksaan keaslian: mengubahnya sembarangan membuat kelas tidak bisa dibuka.
+
+F. DATA BISA HILANG JIKA
+  - "Hapus data" / "Bersihkan data penjelajahan" di Chrome, atau menghapus data aplikasi.
+  - Menghapus aplikasi sambil memilih menghapus datanya.
+  - HP hilang, rusak, direset, atau diganti (data tidak tersinkron ke mana pun).
+  - Alamat situs berubah.
+  - Ruang HP sangat penuh. "Penyimpanan permanen aktif" mengurangi risiko ini saja,
+    bukan risiko lain di atas. Chrome bisa menolaknya.
+  Satu-satunya pengaman nyata: berkas cadangan yang disalin ke luar HP.
